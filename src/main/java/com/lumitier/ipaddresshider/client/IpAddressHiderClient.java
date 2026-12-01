@@ -1,7 +1,6 @@
 package com.lumitier.ipaddresshider.client;
 
 import com.lumitier.ipaddresshider.IpAddressHider;
-import net.fabricmc.api.ClientModInitializer;
 
 /**
  * Einstieg auf Client-Seite.
@@ -10,10 +9,13 @@ import net.fabricmc.api.ClientModInitializer;
  * Weitere passiert im Mixin, wenn der Bildschirm zum Bearbeiten eines
  * Servers aufgeht.
  */
-public final class IpAddressHiderClient implements ClientModInitializer {
+@net.neoforged.fml.common.Mod(value = "ipaddresshider", dist = net.neoforged.api.distmarker.Dist.CLIENT)
+public final class IpAddressHiderClient {
 
-	@Override
-	public void onInitializeClient() {
+	public IpAddressHiderClient(net.neoforged.bus.api.IEventBus modBus, net.neoforged.fml.ModContainer container) {
+		container.registerExtensionPoint(net.neoforged.neoforge.client.gui.IConfigScreenFactory.class,
+			(net.neoforged.neoforge.client.gui.IConfigScreenFactory) (mod, parent) -> com.lumitier.ipaddresshider.client.ModMenuIntegration.create(parent));
+
 		IpAddressHider.load();
 		// Laedt einen gespeicherten Twitch-Login, falls vorhanden. Ohne
 		// Login passiert hier nichts und es geht keine Anfrage raus.
@@ -21,7 +23,7 @@ public final class IpAddressHiderClient implements ClientModInitializer {
 		// Eintrag im LumiLib-Hub - nur wenn LumiLib installiert ist. Der
 		// Verweis steckt in einer eigenen Klasse, damit LumiLibs Klassen
 		// ohne LumiLib nie geladen werden.
-		if (net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("lumilib")) {
+		if (com.lumitier.lumilib.Platform.isModLoaded("lumilib")) {
 			try {
 				LumiLibCompat.register();
 			} catch (Throwable t) {

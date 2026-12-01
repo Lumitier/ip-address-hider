@@ -6,7 +6,6 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.lumitier.ipaddresshider.IpAddressHider;
-import net.fabricmc.loader.api.FabricLoader;
 
 import java.io.Reader;
 import java.io.Writer;
@@ -425,7 +424,7 @@ public final class TwitchLink {
 	 * Diese hier nicht - und getrennt ist das ohne Nachdenken richtig.
 	 */
 	private static Path file() {
-		return FabricLoader.getInstance().getConfigDir()
+		return com.lumitier.lumilib.Platform.configDir()
 			.resolve(IpAddressHider.MOD_ID + "-twitch.json");
 	}
 

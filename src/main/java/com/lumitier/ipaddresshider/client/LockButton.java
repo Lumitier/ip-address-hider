@@ -1,15 +1,15 @@
 package com.lumitier.ipaddresshider.client;
 
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.gl.RenderPipelines;
-import net.minecraft.client.gui.DrawContext;
-import net.minecraft.client.gui.tooltip.Tooltip;
-import net.minecraft.client.gui.tooltip.TooltipPositioner;
-import net.minecraft.client.gui.widget.ButtonWidget;
-import net.minecraft.util.Identifier;
 import org.joml.Vector2i;
 
 import java.util.function.BooleanSupplier;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.Tooltip;
+import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipPositioner;
+import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.resources.Identifier;
 
 import static com.lumitier.ipaddresshider.IpAddressHider.MOD_ID;
 
@@ -38,10 +38,10 @@ import static com.lumitier.ipaddresshider.IpAddressHider.MOD_ID;
  * Text. In dieser Datei verdeckt die jeden Import von net.minecraft.text
  * .Text - deshalb steht der Typ unten ausgeschrieben.
  */
-public final class LockButton extends ButtonWidget {
+public final class LockButton extends Button {
 
-	private static final Identifier CLOSED = Identifier.of(MOD_ID, "lock_closed");
-	private static final Identifier OPEN = Identifier.of(MOD_ID, "lock_open");
+	private static final Identifier CLOSED = Identifier.fromNamespaceAndPath(MOD_ID, "lock_closed");
+	private static final Identifier OPEN = Identifier.fromNamespaceAndPath(MOD_ID, "lock_open");
 
 	/** Kantenlaenge des Schlosses im Knopf. */
 	private static final int ICON = 16;
@@ -85,7 +85,7 @@ public final class LockButton extends ButtonWidget {
 	 * Hier: immer rechts der Maus. Wird es eng, wird der Tooltip nur so
 	 * weit nach links geschoben wie noetig, statt die Seite zu wechseln.
 	 */
-	private static final TooltipPositioner POSITIONER = (screenW, screenH, x, y, w, h) -> {
+	private static final ClientTooltipPositioner POSITIONER = (screenW, screenH, x, y, w, h) -> {
 		int px = Math.max(TIP_MARGIN, Math.min(x + TIP_OFFSET, screenW - TIP_MARGIN - w));
 		int py = Math.max(TIP_MARGIN, Math.min(y - TIP_OFFSET, screenH - TIP_MARGIN - h));
 		return new Vector2i(px, py);
@@ -93,17 +93,17 @@ public final class LockButton extends ButtonWidget {
 
 	private final BooleanSupplier closed;
 
-	public LockButton(int x, int y, int size, BooleanSupplier closed, PressAction onPress) {
-		super(x, y, size, size, net.minecraft.text.Text.empty(), onPress,
-			DEFAULT_NARRATION_SUPPLIER);
+	public LockButton(int x, int y, int size, BooleanSupplier closed, OnPress onPress) {
+		super(x, y, size, size, net.minecraft.network.chat.Component.empty(), onPress,
+			DEFAULT_NARRATION);
 		this.closed = closed;
 	}
 
 	@Override
-	protected void drawIcon(DrawContext ctx, int mouseX, int mouseY, float delta) {
+	protected void renderContents(GuiGraphics ctx, int mouseX, int mouseY, float delta) {
 		int ix = getX() + (getWidth() - ICON) / 2;
 		int iy = getY() + (getHeight() - ICON) / 2;
-		ctx.drawGuiTexture(RenderPipelines.GUI_TEXTURED,
+		ctx.blitSprite(RenderPipelines.GUI_TEXTURED,
 			this.closed.getAsBoolean() ? CLOSED : OPEN,
 			ix, iy, ICON, ICON, this.active ? -1 : DIMMED);
 
@@ -112,8 +112,8 @@ public final class LockButton extends ButtonWidget {
 		// Die Zeilen entstehen nur, solange die Maus wirklich darauf
 		// steht, nicht in jedem Bild.
 		if (isHovered()) {
-			MinecraftClient client = MinecraftClient.getInstance();
-			ctx.drawTooltip(client.textRenderer, Tooltip.wrapLines(client, getMessage()),
+			Minecraft client = Minecraft.getInstance();
+			ctx.setTooltipForNextFrame(client.font, Tooltip.splitTooltip(client, getMessage()),
 				POSITIONER, mouseX, mouseY, false);
 		}
 	}

@@ -1,0 +1,38 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "Apache-2.0"
+issueTrackerURL = "https://github.com/Lumitier/ip-address-hider/issues"
+
+[[mods]]
+modId = "ipaddresshider"
+version = "${version}"
+displayName = "IP Address Hider"
+displayURL = "https://modrinth.com/mod/ip-address-hider"
+logoFile = "assets/ipaddresshider/icon.png"
+authors = "Lumitier"
+description = "Hides a server's address behind asterisks so it stays out of screenshots and streams. A lock button next to the address field switches it per server."
+
+[[mixins]]
+config = "ipaddresshider.mixins.json"
+
+[[dependencies.ipaddresshider]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.11,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.ipaddresshider]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.11,1.21.12)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.ipaddresshider]]
+modId = "lumilib"
+type = "required"
+versionRange = "[2.3.0,)"
+ordering = "NONE"
+side = "CLIENT"
+
