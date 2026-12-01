@@ -1,8 +1,7 @@
 package com.lumitier.ipaddresshider.client;
 
-import net.minecraft.client.font.TextRenderer;
-
 import java.util.random.RandomGenerator;
+import net.minecraft.client.gui.Font;
 
 /**
  * Baut die Sternchenkette, die statt der Adresse dasteht.
@@ -97,8 +96,8 @@ public final class Mask {
 		return String.valueOf(STAR).repeat(visible.length());
 	}
 
-	public static String of(TextRenderer tr, int requested, int availableWidth) {
-		int starWidth = Math.max(1, tr.getWidth(String.valueOf(STAR)));
+	public static String of(Font tr, int requested, int availableWidth) {
+		int starWidth = Math.max(1, tr.width(String.valueOf(STAR)));
 		int fits = Math.max(MIN, availableWidth / starWidth);
 		int n = Math.max(MIN, Math.min(requested, Math.min(MAX, fits)));
 		return String.valueOf(STAR).repeat(n);

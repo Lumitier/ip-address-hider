@@ -6,9 +6,9 @@ import com.lumitier.lumilib.api.LumiMod;
 import com.lumitier.lumilib.api.SettingsPage;
 import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.loader.api.ModContainer;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.screen.ScreenTexts;
-import net.minecraft.text.Text;
+import net.minecraft.client.Minecraft;
+import net.minecraft.network.chat.CommonComponents;
+import net.minecraft.network.chat.Component;
 import net.minecraft.util.Util;
 
 /**
@@ -45,9 +45,9 @@ public final class LumiLibCompat {
 
 		LumiLibApi.register(new LumiMod(
 			IpAddressHider.MOD_ID,
-			Text.literal(name),
+			Component.literal(name),
 			version,
-			Text.literal(summary),
+			Component.literal(summary),
 			// Icon liest LumiLib aus dem Jar.
 			null,
 			// Der eigene Bildschirm bleibt als Rueckfallebene.
@@ -75,8 +75,8 @@ public final class LumiLibCompat {
 			// Ohne Twitch waere der Schalter wirkungslos. Statt ihn
 			// auszugrauen - das kann der Hub nicht - steht da, warum.
 			b.row(new SettingsPage.Note(
-				Text.translatable("ipaddresshider.option.only_live"),
-				Text.translatable("ipaddresshider.option.only_live.needs_twitch"),
+				Component.translatable("ipaddresshider.option.only_live"),
+				Component.translatable("ipaddresshider.option.only_live.needs_twitch"),
 				false));
 		}
 
@@ -88,40 +88,40 @@ public final class LumiLibCompat {
 				// oder nach einem abgelaufenen Login, steht schlicht da, dass
 				// nicht verbunden ist.
 				b.row(TwitchLink.state() == TwitchLink.State.FAILED
-					? new SettingsPage.Note(Text.translatable("ipaddresshider.twitch.failed"), null, true)
-					: new SettingsPage.Note(Text.translatable("ipaddresshider.twitch.not_connected"), null, false));
+					? new SettingsPage.Note(Component.translatable("ipaddresshider.twitch.failed"), null, true)
+					: new SettingsPage.Note(Component.translatable("ipaddresshider.twitch.not_connected"), null, false));
 				b.action("twitch", TwitchLink::connect);
 			}
 			case REQUESTING -> b.row(new SettingsPage.Note(
-				Text.translatable("ipaddresshider.twitch.requesting"), null, false));
+				Component.translatable("ipaddresshider.twitch.requesting"), null, false));
 			case WAITING_FOR_USER -> {
 				String code = TwitchLink.userCode();
 				b.row(new SettingsPage.Note(
-					Text.literal(code == null ? "..." : code),
-					Text.translatable("ipaddresshider.twitch.enter_code"),
+					Component.literal(code == null ? "..." : code),
+					Component.translatable("ipaddresshider.twitch.enter_code"),
 					false));
 				b.row(new SettingsPage.Action(
-					Text.translatable("ipaddresshider.twitch.open"), null,
-					() -> Util.getOperatingSystem().open("https://www.twitch.tv/activate")));
+					Component.translatable("ipaddresshider.twitch.open"), null,
+					() -> com.mojang.blaze3d.Blaze3D.openUri(java.net.URI.create("https://www.twitch.tv/activate"))));
 				b.row(new SettingsPage.Action(
-					Text.translatable("ipaddresshider.twitch.copy"), null,
+					Component.translatable("ipaddresshider.twitch.copy"), null,
 					() -> {
 						String c = TwitchLink.userCode();
 						if (c != null) {
-							MinecraftClient.getInstance().keyboard.setClipboard(c);
+							Minecraft.getInstance().keyboardHandler.setClipboard(c);
 						}
 					}));
-				b.row(new SettingsPage.Action(ScreenTexts.CANCEL, null, TwitchLink::disconnect));
+				b.row(new SettingsPage.Action(CommonComponents.GUI_CANCEL, null, TwitchLink::disconnect));
 			}
 			case CONNECTED -> {
 				b.row(new SettingsPage.Note(
-					Text.translatable(TwitchLink.live()
+					Component.translatable(TwitchLink.live()
 							? "ipaddresshider.twitch.connected_live"
 							: "ipaddresshider.twitch.connected_offline",
 						TwitchLink.login() == null ? "?" : TwitchLink.login()),
 					null, false));
 				b.row(new SettingsPage.Action(
-					Text.translatable("ipaddresshider.twitch.disconnect"), null,
+					Component.translatable("ipaddresshider.twitch.disconnect"), null,
 					TwitchLink::disconnect));
 			}
 		}

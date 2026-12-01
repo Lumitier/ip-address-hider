@@ -3,10 +3,10 @@ package com.lumitier.ipaddresshider.mixin;
 import com.lumitier.ipaddresshider.IpAddressHider;
 import com.lumitier.ipaddresshider.client.AddressLock;
 import com.lumitier.ipaddresshider.client.Mask;
-import net.minecraft.client.gui.screen.Screen;
-import net.minecraft.client.gui.screen.multiplayer.DirectConnectScreen;
-import net.minecraft.client.gui.widget.TextFieldWidget;
-import net.minecraft.text.Text;
+import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.client.gui.screens.DirectJoinServerScreen;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.network.chat.Component;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -39,13 +39,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * leer, zeichnet Minecraft gar keinen Text - dann stehen da auch keine
  * Sternchen. Es gibt schlicht nichts zu verdecken.
  */
-@Mixin(DirectConnectScreen.class)
+@Mixin(DirectJoinServerScreen.class)
 public abstract class DirectConnectScreenMixin extends Screen {
 
 	@Shadow
-	private TextFieldWidget addressField;
+	private EditBox ipEdit;
 
-	protected DirectConnectScreenMixin(Text title) {
+	protected DirectConnectScreenMixin(Component title) {
 		super(title);
 	}
 
@@ -73,19 +73,19 @@ public abstract class DirectConnectScreenMixin extends Screen {
 
 	@Inject(method = "init()V", at = @At("TAIL"))
 	private void ipaddresshider$addLockButton(CallbackInfo ci) {
-		TextFieldWidget field = this.addressField;
+		EditBox field = this.ipEdit;
 		if (field == null) {
 			return;
 		}
 		if (!this.ipaddresshider$known) {
 			this.ipaddresshider$stars = Mask.randomLength();
-			this.ipaddresshider$initialText = field.getText();
+			this.ipaddresshider$initialText = field.getValue();
 			// Der selbst gesetzte Zustand. Den Streamer-Modus rechnet
 			// AddressLock dazu - hier steht nur, was der Nutzer wollte.
 			this.ipaddresshider$marked = IpAddressHider.directConnectHidden();
 			this.ipaddresshider$known = true;
 		}
-		AddressLock lock = AddressLock.install(field, this.textRenderer,
+		AddressLock lock = AddressLock.install(field, this.font,
 			AddressLock.ADDRESS_HIDE, AddressLock.ADDRESS_SHOW,
 			true, this.ipaddresshider$marked, this.ipaddresshider$stars,
 			this.ipaddresshider$initialText,
@@ -95,6 +95,6 @@ public abstract class DirectConnectScreenMixin extends Screen {
 				this.ipaddresshider$marked = marked;
 				IpAddressHider.setDirectConnectHidden(marked);
 			});
-		this.addDrawableChild(lock.button());
+		this.addRenderableWidget(lock.button());
 	}
 }

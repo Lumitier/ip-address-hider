@@ -3,8 +3,8 @@ package com.lumitier.ipaddresshider.mixin;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.lumitier.ipaddresshider.IpAddressHider;
 import com.lumitier.ipaddresshider.client.Mask;
-import net.minecraft.client.gui.screen.multiplayer.MultiplayerServerListWidget;
-import net.minecraft.client.network.ServerInfo;
+import net.minecraft.client.gui.screens.multiplayer.ServerSelectionList;
+import net.minecraft.client.multiplayer.ServerData;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -26,12 +26,12 @@ import org.spongepowered.asm.mixin.injection.At;
  * Bildschirmvorlesung - die liest den Namen ueber einen anderen Weg und
  * landet nicht im Stream-Bild.
  */
-@Mixin(MultiplayerServerListWidget.ServerEntry.class)
+@Mixin(ServerSelectionList.OnlineServerEntry.class)
 public abstract class ServerEntryMixin {
 
 	@Shadow
 	@Final
-	private ServerInfo server;
+	private ServerData serverData;
 
 	/**
 	 * Gewuerfelte Sternchenzahl fuer DIESEN Listeneintrag, -1 = noch nicht.
@@ -43,11 +43,11 @@ public abstract class ServerEntryMixin {
 	private int ipaddresshider$stars = -1;
 
 	@ModifyExpressionValue(
-		method = "render(Lnet/minecraft/client/gui/DrawContext;IIZF)V",
+		method = "extractContent(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIZF)V",
 		at = @At(value = "FIELD",
-			target = "Lnet/minecraft/client/network/ServerInfo;name:Ljava/lang/String;"))
+			target = "Lnet/minecraft/client/multiplayer/ServerData;name:Ljava/lang/String;"))
 	private String ipaddresshider$maskName(String name) {
-		if (!IpAddressHider.isNameHidden(this.server.address)) {
+		if (!IpAddressHider.isNameHidden(this.serverData.ip)) {
 			return name;
 		}
 		if (this.ipaddresshider$stars < 0) {

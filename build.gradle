@@ -1,7 +1,7 @@
 plugins {
 	// Loom 1.19.3 verlangt Gradle >= 9.8.0 und baut mit Java 25.
 	// Der Mod-Code selbst bleibt auf Java-Level 21 (siehe unten).
-	id 'fabric-loom' version '1.19.3'
+	id 'net.fabricmc.fabric-loom' version '1.19.6'
 	id 'maven-publish'
 }
 
@@ -26,9 +26,8 @@ repositories {
 
 dependencies {
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
-	mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
-	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
-	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
 
 	// MixinExtras: Loader liefert es nur im 'development'-Scope, daher explizit
 	// einbinden und via include() ins Jar buendeln.
@@ -41,8 +40,7 @@ dependencies {
 	// "suggests" - die Integrationsklasse laedt ueberhaupt nur, wenn Mod
 	// Menu da ist.
 	//   modmenu cLkYaVuL = 17.0.1
-	modCompileOnly "maven.modrinth:modmenu:cLkYaVuL"
-	modLocalRuntime "maven.modrinth:modmenu:cLkYaVuL"
+	compileOnly "maven.modrinth:modmenu:xckkBHD5"
 
 	// KEIN YACL. Diese Mod hat zwei Schalter. YACL waere eine knapp
 	// megabytegrosse Pflichtinstallation fuer einen Bildschirm aus drei
@@ -53,8 +51,7 @@ dependencies {
 	// stehen zusaetzlich im Hub, Server-Regeln kommen ueber LumiLib.
 	// transitive = false: LumiLibs eigene Abhaengigkeiten
 	// (YACL, Quilt-Parser) braucht diese Mod nicht.
-	modCompileOnly("com.lumitier.lumilib:lumilib:1.5.4") { transitive = false }
-	modLocalRuntime("com.lumitier.lumilib:lumilib:1.5.4") { transitive = false }
+	compileOnly("com.lumitier.lumilib:lumilib:2.3.0") { transitive = false }
 }
 
 processResources {
@@ -66,14 +63,15 @@ processResources {
 }
 
 tasks.withType(JavaCompile).configureEach {
-	it.options.release = 21
+	it.options.release = 25
+	it.options.compilerArgs += ["-Xmaxerrs", "5000"]
 }
 
 java {
 	withSourcesJar()
 
-	sourceCompatibility = JavaVersion.VERSION_21
-	targetCompatibility = JavaVersion.VERSION_21
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
 }
 
 jar {

@@ -2,13 +2,12 @@ package com.lumitier.ipaddresshider.client;
 
 import com.lumitier.ipaddresshider.IpAddressHider;
 import com.lumitier.ipaddresshider.mixin.TextFieldWidgetAccessor;
-import net.minecraft.client.font.TextRenderer;
-import net.minecraft.client.gui.widget.TextFieldWidget;
-import net.minecraft.text.OrderedText;
-import net.minecraft.text.Style;
-import net.minecraft.text.Text;
-
 import java.util.function.Consumer;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.Style;
+import net.minecraft.util.FormattedCharSequence;
 
 /**
  * Das Verdecken eines Adressfeldes - einmal geschrieben, von beiden
@@ -32,8 +31,8 @@ import java.util.function.Consumer;
  */
 public final class AddressLock {
 
-	private final TextFieldWidget field;
-	private final TextRenderer textRenderer;
+	private final EditBox field;
+	private final Font textRenderer;
 
 	/**
 	 * Gilt der Streamer-Modus fuer dieses Feld?
@@ -85,7 +84,7 @@ public final class AddressLock {
 	private boolean marked;
 	private LockButton button;
 
-	private AddressLock(TextFieldWidget field, TextRenderer textRenderer,
+	private AddressLock(EditBox field, Font textRenderer,
 	                    String hideKey, String showKey,
 	                    boolean obeysStreamerMode, int stars,
 	                    String initialText,
@@ -114,7 +113,7 @@ public final class AddressLock {
 	 *               ruft und init() damit erneut durchlaeuft.
 	 * @param stars  gewuerfelte Laenge, ebenfalls vom Bildschirm gemerkt
 	 */
-	public static AddressLock install(TextFieldWidget field, TextRenderer textRenderer,
+	public static AddressLock install(EditBox field, Font textRenderer,
 	                                  String hideKey, String showKey,
 	                                  boolean obeysStreamerMode,
 	                                  boolean marked, int stars,
@@ -141,7 +140,7 @@ public final class AddressLock {
 			// Sobald er tippt, ein Stern pro Zeichen. Sonst wuesste er
 			// nicht, wo er ist, und die Schreibmarke stuende irgendwo.
 			if (!lock.typed.getAsBoolean()
-					&& !field.getText().equals(lock.initialText)) {
+					&& !field.getValue().equals(lock.initialText)) {
 				lock.markTyped.run();
 			}
 
@@ -160,7 +159,7 @@ public final class AddressLock {
 			} else {
 				shown = Mask.of(lock.textRenderer, lock.stars, field.getInnerWidth());
 			}
-			return OrderedText.styledForwardsVisitedString(shown, Style.EMPTY);
+			return FormattedCharSequence.forward(shown, Style.EMPTY);
 		});
 
 		lock.button = new LockButton(
@@ -236,13 +235,13 @@ public final class AddressLock {
 
 		this.button.active = toggleable();
 
-		Text label;
+		Component label;
 		if (!toggleable()) {
-			label = Text.translatable("ipaddresshider.button.locked_by_streamer_mode");
+			label = Component.translatable("ipaddresshider.button.locked_by_streamer_mode");
 		} else if (closed) {
-			label = Text.translatable(this.showKey);
+			label = Component.translatable(this.showKey);
 		} else {
-			label = Text.translatable(this.hideKey);
+			label = Component.translatable(this.hideKey);
 		}
 		// Nur die Beschriftung setzen - den Tooltip zeichnet LockButton
 		// selbst aus genau diesem Text, damit beide Schloesser ihn gleich
