@@ -40,9 +40,9 @@ dependencies {
 	// nicht mitgebuendelt und steht in der fabric.mod.json unter
 	// "suggests" - die Integrationsklasse laedt ueberhaupt nur, wenn Mod
 	// Menu da ist.
-	//   modmenu cLkYaVuL = 17.0.1
-	modCompileOnly "maven.modrinth:modmenu:cLkYaVuL"
-	modLocalRuntime "maven.modrinth:modmenu:cLkYaVuL"
+	//   modmenu ku5NivOP = 15.0.2
+	modCompileOnly "maven.modrinth:modmenu:ku5NivOP"
+	modLocalRuntime "maven.modrinth:modmenu:ku5NivOP"
 
 	// KEIN YACL. Diese Mod hat zwei Schalter. YACL waere eine knapp
 	// megabytegrosse Pflichtinstallation fuer einen Bildschirm aus drei
@@ -53,8 +53,8 @@ dependencies {
 	// stehen zusaetzlich im Hub, Server-Regeln kommen ueber LumiLib.
 	// transitive = false: LumiLibs eigene Abhaengigkeiten
 	// (YACL, Quilt-Parser) braucht diese Mod nicht.
-	modCompileOnly("com.lumitier.lumilib:lumilib:1.5.4") { transitive = false }
-	modLocalRuntime("com.lumitier.lumilib:lumilib:1.5.4") { transitive = false }
+	modCompileOnly("com.lumitier.lumilib:lumilib:2.3.0") { transitive = false }
+	modLocalRuntime("com.lumitier.lumilib:lumilib:2.3.0") { transitive = false }
 }
 
 processResources {
@@ -84,3 +84,5 @@ jar {
 		rename { "${it}_${project.archives_base_name}" }
 	}
 }
+
+tasks.withType(JavaCompile).configureEach { options.compilerArgs += ["-Xmaxerrs", "5000"] }

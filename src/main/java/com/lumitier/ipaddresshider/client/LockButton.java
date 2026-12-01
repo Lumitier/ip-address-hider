@@ -99,8 +99,11 @@ public final class LockButton extends ButtonWidget {
 		this.closed = closed;
 	}
 
+	// 1.21.8: renderWidget statt drawIcon (das gibt es erst ab 1.21.9).
+	// Ohne super-Aufruf: kein Knopfhintergrund, nur das Schloss - so wie
+	// es auf 1.21.11 aussieht.
 	@Override
-	protected void drawIcon(DrawContext ctx, int mouseX, int mouseY, float delta) {
+	protected void renderWidget(DrawContext ctx, int mouseX, int mouseY, float delta) {
 		int ix = getX() + (getWidth() - ICON) / 2;
 		int iy = getY() + (getHeight() - ICON) / 2;
 		ctx.drawGuiTexture(RenderPipelines.GUI_TEXTURED,

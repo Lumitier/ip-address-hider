@@ -126,7 +126,10 @@ public final class AddressLock {
 			obeysStreamerMode, stars, initialText, typed, markTyped, onChanged);
 		lock.marked = marked;
 
-		field.addFormatter((visible, firstCharacterIndex) -> {
+		// 1.21.8 kennt nur EINEN Textgeber pro Feld (setRenderTextProvider),
+		// keine Liste von Formatierern. null heisst hier "wie Vanilla" - also
+		// wird dann Vanillas eigene Darstellung zurueckgegeben.
+		java.util.function.BiFunction<String, Integer, OrderedText> format = (visible, firstCharacterIndex) -> {
 			if (!lock.closed()) {
 				// null heisst: Minecraft zeichnet weiter wie immer.
 				return null;
@@ -161,6 +164,10 @@ public final class AddressLock {
 				shown = Mask.of(lock.textRenderer, lock.stars, field.getInnerWidth());
 			}
 			return OrderedText.styledForwardsVisitedString(shown, Style.EMPTY);
+		};
+		field.setRenderTextProvider((visible, firstCharacterIndex) -> {
+			OrderedText shown = format.apply(visible, firstCharacterIndex);
+			return shown != null ? shown : OrderedText.styledForwardsVisitedString(visible, Style.EMPTY);
 		});
 
 		lock.button = new LockButton(
