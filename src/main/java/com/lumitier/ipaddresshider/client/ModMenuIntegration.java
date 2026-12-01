@@ -1,21 +1,17 @@
 package com.lumitier.ipaddresshider.client;
 
-import com.terraformersmc.modmenu.api.ConfigScreenFactory;
-import com.terraformersmc.modmenu.api.ModMenuApi;
+
 
 /**
- * Zahnrad in der Mod-Liste.
- *
- * Diese Klasse wird NUR geladen, wenn Mod Menu installiert ist - der
- * Einstiegspunkt dafuer steht in der fabric.mod.json und wird von Mod
- * Menu selbst aufgerufen. Fehlt Mod Menu, fasst niemand diese Klasse
- * an, und ihre Importe stoeren nicht. Deshalb steht Mod Menu auch
- * unter "suggests" und nicht unter "depends".
+ * NeoForge: Mod Menu gibt es hier nicht. Der Bildschirm, den Mod Menu auf
+ * Fabric oeffnet, kommt hier ueber "Konfigurieren" in NeoForges Mod-Liste.
  */
-public final class ModMenuIntegration implements ModMenuApi {
+public final class ModMenuIntegration {
 
-	@Override
-	public ConfigScreenFactory<?> getModConfigScreenFactory() {
-		return SettingsScreen::new;
+	private ModMenuIntegration() {}
+
+	public static net.minecraft.client.gui.screens.Screen create(net.minecraft.client.gui.screens.Screen parent) {
+		java.util.function.UnaryOperator<net.minecraft.client.gui.screens.Screen> f = SettingsScreen::new;
+		return f.apply(parent);
 	}
 }

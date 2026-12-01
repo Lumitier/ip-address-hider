@@ -1,6 +1,6 @@
 package com.lumitier.ipaddresshider.mixin;
 
-import net.minecraft.client.gui.widget.TextFieldWidget;
+import net.minecraft.client.gui.components.EditBox;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 
@@ -14,9 +14,9 @@ import org.spongepowered.asm.mixin.gen.Accessor;
  * gezeichnet werden. Welcher Aufruf der erste ist, verraet allein dieser
  * Wert, und Minecraft bietet ihn nicht oeffentlich an.
  */
-@Mixin(TextFieldWidget.class)
+@Mixin(EditBox.class)
 public interface TextFieldWidgetAccessor {
 
-	@Accessor("firstCharacterIndex")
+	@Accessor("displayPos")
 	int ipaddresshider$getFirstCharacterIndex();
 }
