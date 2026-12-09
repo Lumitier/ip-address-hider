@@ -22,5 +22,7 @@
   "ipaddresshider.option.only_live.needs_twitch": "Connect your Twitch account first - without it this cannot tell when you are live.",
   "ipaddresshider.group.streamer": "Streamer Mode",
   "ipaddresshider.group.twitch": "Twitch",
-  "ipaddresshider.twitch.not_connected": "Not connected"
+  "ipaddresshider.twitch.not_connected": "Not connected",
+  "ipaddresshider.option.mask_messages": "Hide in messages",
+  "ipaddresshider.option.mask_messages.desc": "Also hides addresses in error messages and in chat, for example \"Connection refused: …/1.2.3.4\" when a server is offline. Applies to hidden servers, and to every server in streamer mode. In streamer mode bare IPs are hidden too."
 }

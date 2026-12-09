@@ -89,6 +89,16 @@ public final class SettingsScreen extends Screen {
 
 		y += ROW_H + GAP;
 
+		addDrawableChild(CyclingButtonWidget.onOffBuilder(
+				IpAddressHider.maskMessages())
+			.tooltip(value -> Tooltip.of(
+				Text.translatable("ipaddresshider.option.mask_messages.desc")))
+			.build(x, y, WIDTH, ROW_H,
+				Text.translatable("ipaddresshider.option.mask_messages"),
+				(button, value) -> IpAddressHider.setMaskMessages(value)));
+
+		y += ROW_H + GAP;
+
 		switch (TwitchLink.state()) {
 			case DISCONNECTED, FAILED -> {
 				this.statusLine = Text.translatable(TwitchLink.state() == TwitchLink.State.FAILED
