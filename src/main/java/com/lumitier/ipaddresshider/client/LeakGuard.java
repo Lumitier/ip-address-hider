@@ -38,9 +38,12 @@ import java.util.regex.Pattern;
  */
 public final class LeakGuard {
 
-	/** Vier Zahlengruppen, optional mit Port. Nicht mitten in laengeren Zahlenketten. */
+	/**
+	 * Vier Zahlengruppen, optional mit Port. Nicht mitten in Versionsnummern
+	 * wie v1.21.11.2, aber auch am Satzende ("... 1.2.3.4.").
+	 */
 	private static final Pattern IPV4 = Pattern.compile(
-		"(?<![\\d.])(?:\\d{1,3}\\.){3}\\d{1,3}(?::\\d{1,5})?(?![\\d.])");
+		"(?<![\\w.])(?:\\d{1,3}\\.){3}\\d{1,3}(?::\\d{1,5})?(?!\\d|\\.\\d)");
 
 	/** Adressen der Serverliste, klein geschrieben. Wird beim Oeffnen der Liste neu gelesen. */
 	private static volatile List<String> listed = List.of();
