@@ -4,7 +4,7 @@ import com.lumitier.ipaddresshider.IpAddressHider;
 import com.lumitier.ipaddresshider.client.AddressLock;
 import com.lumitier.ipaddresshider.client.LockState;
 import net.minecraft.client.gui.components.EditBox;
-import net.minecraft.client.gui.screens.ManageServerScreen;
+import net.minecraft.client.gui.screens.EditServerScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import org.spongepowered.asm.mixin.Mixin;
@@ -23,7 +23,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * laeuft bei jeder Fenstergroessenaenderung erneut, und alles, was das
  * ueberstehen muss, darf nicht im Schloss selbst liegen.
  */
-@Mixin(ManageServerScreen.class)
+@Mixin(EditServerScreen.class)
 public abstract class AddServerScreenMixin extends Screen {
 
 	@Shadow

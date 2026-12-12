@@ -132,7 +132,7 @@ public final class SettingsScreen extends Screen {
 				int half = (WIDTH - GAP) / 2;
 				addRenderableWidget(Button.builder(
 						Component.translatable("ipaddresshider.twitch.open"),
-						b -> net.minecraft.util.Util.getPlatform()
+						b -> net.minecraft.Util.getPlatform()
 							.openUri("https://www.twitch.tv/activate"))
 					.bounds(x, y, half, ROW_H).build());
 				addRenderableWidget(Button.builder(
