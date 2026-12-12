@@ -73,6 +73,10 @@ public final class LumiLibCompat {
 				false));
 		}
 
+		b.toggle("mask_messages",
+			IpAddressHider::maskMessages,
+			IpAddressHider::setMaskMessages);
+
 		// --- Twitch -------------------------------------------------------
 		b.section("twitch");
 		switch (TwitchLink.state()) {
