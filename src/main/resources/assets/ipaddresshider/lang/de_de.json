@@ -22,5 +22,7 @@
   "ipaddresshider.option.only_live.needs_twitch": "Verbinde zuerst dein Twitch-Konto - ohne weiß die Mod nicht, wann du live bist.",
   "ipaddresshider.group.streamer": "Streamer-Modus",
   "ipaddresshider.group.twitch": "Twitch",
-  "ipaddresshider.twitch.not_connected": "Nicht verbunden"
+  "ipaddresshider.twitch.not_connected": "Nicht verbunden",
+  "ipaddresshider.option.mask_messages": "In Meldungen verdecken",
+  "ipaddresshider.option.mask_messages.desc": "Verdeckt Adressen auch in Fehlermeldungen und im Chat, etwa „Connection refused: …/1.2.3.4“, wenn ein Server offline ist. Gilt für verdeckte Server und im Streamer-Modus für alle. Im Streamer-Modus werden auch nackte IPs verdeckt."
 }

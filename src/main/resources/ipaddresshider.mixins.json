@@ -5,6 +5,7 @@
   "compatibilityLevel": "JAVA_21",
   "client": [
     "AddServerScreenMixin",
+    "ChatHudMixin",
     "DirectConnectScreenMixin",
     "ServerEntryMixin",
     "TextFieldWidgetAccessor"
