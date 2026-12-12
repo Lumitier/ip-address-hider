@@ -61,7 +61,7 @@ public final class LeakGuard {
 		// Fabric-API-Haken: einmal pro Tick und nach jedem Bildschirm-Aufbau.
 		net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK.register(LeakGuard::tick);
 		net.fabricmc.fabric.api.client.screen.v1.ScreenEvents.AFTER_INIT.register((client, screen, w, h) ->
-			screenOpened(client, screen, net.fabricmc.fabric.api.client.screen.v1.Screens.getButtons(screen)));
+			screenOpened(client, screen, screen.children()));
 	}
 
 	static void tick(Minecraft client) {
