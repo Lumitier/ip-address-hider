@@ -39,19 +39,6 @@ jobs:
         with:
           gradle-version: 9.8.2
 
-      - name: Check out LumiLib (same branch)
-        if: github.event.repository.name != 'lumilib'
-        uses: actions/checkout@v4
-        with:
-          repository: Lumitier/lumilib
-          ref: ${{ github.ref_name }}
-          path: .lumilib
-
-      - name: Publish LumiLib to the local Maven folder
-        if: github.event.repository.name != 'lumilib'
-        working-directory: .lumilib
-        run: gradle publishToMavenLocal --no-daemon -Porg.gradle.java.installations.fromEnv=JAVA_HOME_21_X64,JAVA_HOME_25_X64
-
       - name: Build
         run: gradle build --no-daemon -Porg.gradle.java.installations.fromEnv=JAVA_HOME_21_X64,JAVA_HOME_25_X64
 
@@ -96,7 +83,7 @@ jobs:
           Beta build for **${{ steps.jar.outputs.loader }} ${{ steps.jar.outputs.mc }}**, from the \`${{ github.ref_name }}\` branch.
 
           Not tested in game yet - please report anything that breaks.
-          Needs LumiLib for ${{ steps.jar.outputs.loader }} ${{ steps.jar.outputs.mc }} (its own beta release in the LumiLib repo).
+          Works without LumiLib: settings are in Mod Menu.
 
           Commit: ${{ github.sha }}
           NOTES
