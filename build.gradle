@@ -53,8 +53,6 @@ dependencies {
 	// stehen zusaetzlich im Hub, Server-Regeln kommen ueber LumiLib.
 	// transitive = false: LumiLibs eigene Abhaengigkeiten
 	// (YACL, Quilt-Parser) braucht diese Mod nicht.
-	modCompileOnly("com.lumitier.lumilib:lumilib:2.3.0") { transitive = false }
-	modLocalRuntime("com.lumitier.lumilib:lumilib:2.3.0") { transitive = false }
 }
 
 processResources {
