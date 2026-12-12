@@ -93,6 +93,12 @@ public final class IpAddressHider {
 		 * die Adresse steht offen da.
 		 */
 		public boolean directConnectHidden = false;
+
+		/**
+		 * Adressen auch in Fehlermeldungen und im Chat verdecken.
+		 * Wirkt nur fuer verdeckte Server bzw. im Streamer-Modus.
+		 */
+		public boolean maskMessages = true;
 	}
 
 	public static volatile Config cfg = new Config();
@@ -218,6 +224,17 @@ public final class IpAddressHider {
 	/** Nur der von Hand gesetzte Schalter - fuer den Einstellungsbildschirm. */
 	public static boolean manualStreamerMode() {
 		return cfg.streamerMode;
+	}
+
+	public static boolean maskMessages() {
+		return cfg.maskMessages;
+	}
+
+	public static void setMaskMessages(boolean on) {
+		if (cfg.maskMessages != on) {
+			cfg.maskMessages = on;
+			save();
+		}
 	}
 
 	public static boolean directConnectHidden() {

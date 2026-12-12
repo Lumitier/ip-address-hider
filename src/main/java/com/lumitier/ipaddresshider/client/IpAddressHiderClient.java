@@ -20,6 +20,8 @@ public final class IpAddressHiderClient {
 		// Laedt einen gespeicherten Twitch-Login, falls vorhanden. Ohne
 		// Login passiert hier nichts und es geht keine Anfrage raus.
 		TwitchLink.start();
+		// Adressen in Fehlermeldungen und im Chat.
+		LeakGuard.init();
 		// Eintrag im LumiLib-Hub - nur wenn LumiLib installiert ist. Der
 		// Verweis steckt in einer eigenen Klasse, damit LumiLibs Klassen
 		// ohne LumiLib nie geladen werden.
