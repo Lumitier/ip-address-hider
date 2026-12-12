@@ -43,7 +43,7 @@ public abstract class ServerEntryMixin {
 	private int ipaddresshider$stars = -1;
 
 	@ModifyExpressionValue(
-		method = "renderContent(Lnet/minecraft/client/gui/GuiGraphics;IIZF)V",
+		method = "render(Lnet/minecraft/client/gui/GuiGraphics;IIIIIIIZF)V",
 		at = @At(value = "FIELD",
 			target = "Lnet/minecraft/client/multiplayer/ServerData;name:Ljava/lang/String;"))
 	private String ipaddresshider$maskName(String name) {

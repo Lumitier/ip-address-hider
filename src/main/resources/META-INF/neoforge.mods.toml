@@ -18,21 +18,14 @@ config = "ipaddresshider.mixins.json"
 [[dependencies.ipaddresshider]]
 modId = "neoforge"
 type = "required"
-versionRange = "[21.11,)"
+versionRange = "[21.8,)"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.ipaddresshider]]
 modId = "minecraft"
 type = "required"
-versionRange = "[1.21.11,1.21.12)"
+versionRange = "[1.21.8,1.21.9)"
 ordering = "NONE"
 side = "BOTH"
-
-[[dependencies.ipaddresshider]]
-modId = "lumilib"
-type = "required"
-versionRange = "[2.3.0,)"
-ordering = "NONE"
-side = "CLIENT"
 

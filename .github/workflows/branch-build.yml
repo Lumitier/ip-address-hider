@@ -1,8 +1,7 @@
 # Build and beta release for version branches (mc/1.21.8, neoforge/1.21.11, mc/26.3, neoforge/26.3).
 #
 # On every push to a branch other than main:
-#   1. build the jar (LumiLib from the branch with the same name goes into the
-#      local Maven folder first, so a 1.21.8 mod builds against the 1.21.8 LumiLib),
+#   1. build the jar (no LumiLib on 1.21.8),
 #   2. publish it as a GitHub pre-release "v<version>-<branch>", e.g.
 #      v2.3.0-mc-1.21.8. A newer push replaces that pre-release, so it always
 #      matches the branch.
@@ -38,19 +37,6 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 9.8.2
-
-      - name: Check out LumiLib (same branch)
-        if: github.event.repository.name != 'lumilib'
-        uses: actions/checkout@v4
-        with:
-          repository: Lumitier/lumilib
-          ref: ${{ github.ref_name }}
-          path: .lumilib
-
-      - name: Publish LumiLib to the local Maven folder
-        if: github.event.repository.name != 'lumilib'
-        working-directory: .lumilib
-        run: gradle publishToMavenLocal --no-daemon -Porg.gradle.java.installations.fromEnv=JAVA_HOME_21_X64,JAVA_HOME_25_X64
 
       - name: Build
         run: gradle build --no-daemon -Porg.gradle.java.installations.fromEnv=JAVA_HOME_21_X64,JAVA_HOME_25_X64
@@ -96,7 +82,7 @@ jobs:
           Beta build for **${{ steps.jar.outputs.loader }} ${{ steps.jar.outputs.mc }}**, from the \`${{ github.ref_name }}\` branch.
 
           Not tested in game yet - please report anything that breaks.
-          Needs LumiLib for ${{ steps.jar.outputs.loader }} ${{ steps.jar.outputs.mc }} (its own beta release in the LumiLib repo).
+          Works without LumiLib: settings are in the NeoForge mods list (Config).
 
           Commit: ${{ github.sha }}
           NOTES

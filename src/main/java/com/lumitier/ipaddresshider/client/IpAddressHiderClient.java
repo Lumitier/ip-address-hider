@@ -22,16 +22,6 @@ public final class IpAddressHiderClient {
 		TwitchLink.start();
 		// Adressen in Fehlermeldungen und im Chat.
 		LeakGuard.init();
-		// Eintrag im LumiLib-Hub - nur wenn LumiLib installiert ist. Der
-		// Verweis steckt in einer eigenen Klasse, damit LumiLibs Klassen
-		// ohne LumiLib nie geladen werden.
-		if (com.lumitier.lumilib.Platform.isModLoaded("lumilib")) {
-			try {
-				LumiLibCompat.register();
-			} catch (Throwable t) {
-				IpAddressHider.LOGGER.warn("[IP Address Hider] Could not register with LumiLib.", t);
-			}
-		}
 		IpAddressHider.LOGGER.info("[IP Address Hider] Client init done. "
 			+ IpAddressHider.cfg.hidden.size() + " hidden address(es).");
 	}

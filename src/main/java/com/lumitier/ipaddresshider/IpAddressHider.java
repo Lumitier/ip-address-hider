@@ -104,7 +104,7 @@ public final class IpAddressHider {
 	public static volatile Config cfg = new Config();
 
 	private static Path file() {
-		return com.lumitier.lumilib.Platform.configDir().resolve(MOD_ID + ".json");
+		return net.neoforged.fml.loading.FMLPaths.CONFIGDIR.get().resolve(MOD_ID + ".json");
 	}
 
 	public static void load() {

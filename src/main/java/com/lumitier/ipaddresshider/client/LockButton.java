@@ -9,7 +9,7 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipPositioner;
 import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 import static com.lumitier.ipaddresshider.IpAddressHider.MOD_ID;
 
@@ -40,8 +40,8 @@ import static com.lumitier.ipaddresshider.IpAddressHider.MOD_ID;
  */
 public final class LockButton extends Button {
 
-	private static final Identifier CLOSED = Identifier.fromNamespaceAndPath(MOD_ID, "lock_closed");
-	private static final Identifier OPEN = Identifier.fromNamespaceAndPath(MOD_ID, "lock_open");
+	private static final ResourceLocation CLOSED = ResourceLocation.fromNamespaceAndPath(MOD_ID, "lock_closed");
+	private static final ResourceLocation OPEN = ResourceLocation.fromNamespaceAndPath(MOD_ID, "lock_open");
 
 	/** Kantenlaenge des Schlosses im Knopf. */
 	private static final int ICON = 16;
@@ -99,8 +99,10 @@ public final class LockButton extends Button {
 		this.closed = closed;
 	}
 
+	// 1.21.8: renderWidget statt renderContents (das gibt es erst ab 1.21.9).
+	// Ohne super-Aufruf: kein Knopfhintergrund, nur das Schloss.
 	@Override
-	protected void renderContents(GuiGraphics ctx, int mouseX, int mouseY, float delta) {
+	protected void renderWidget(GuiGraphics ctx, int mouseX, int mouseY, float delta) {
 		int ix = getX() + (getWidth() - ICON) / 2;
 		int iy = getY() + (getHeight() - ICON) / 2;
 		ctx.blitSprite(RenderPipelines.GUI_TEXTURED,

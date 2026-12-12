@@ -38,8 +38,6 @@ repositories {
 }
 
 dependencies {
-	// LumiLib fuer NeoForge, lokal veroeffentlicht (publishToMavenLocal).
-	compileOnly "com.lumitier.lumilib:lumilib-neoforge:${project.lumilib_version}"
 }
 
 tasks.withType(JavaCompile).configureEach {

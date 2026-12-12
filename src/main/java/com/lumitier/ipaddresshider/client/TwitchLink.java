@@ -424,7 +424,7 @@ public final class TwitchLink {
 	 * Diese hier nicht - und getrennt ist das ohne Nachdenken richtig.
 	 */
 	private static Path file() {
-		return com.lumitier.lumilib.Platform.configDir()
+		return net.neoforged.fml.loading.FMLPaths.CONFIGDIR.get()
 			.resolve(IpAddressHider.MOD_ID + "-twitch.json");
 	}
 
