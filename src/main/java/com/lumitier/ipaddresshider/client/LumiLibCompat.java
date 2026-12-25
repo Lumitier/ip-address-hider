@@ -75,9 +75,7 @@ public final class LumiLibCompat {
 			// Ohne Twitch waere der Schalter wirkungslos. Statt ihn
 			// auszugrauen - das kann der Hub nicht - steht da, warum.
 			b.row(new SettingsPage.Note(
-				Text.translatable("ipaddresshider.option.only_live"),
-				Text.translatable("ipaddresshider.option.only_live.needs_twitch"),
-				false));
+				Text.translatable("ipaddresshider.option.only_live.needs_twitch"), null, false));
 		}
 
 		b.toggle("mask_messages",
